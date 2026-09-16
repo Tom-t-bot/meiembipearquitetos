@@ -3,6 +3,7 @@ import Link from "next/link";
 import { studio } from "@/content/studio";
 import { projects } from "@/content/projects";
 import PatternDivider from "@/components/PatternDivider";
+import Wordmark from "@/components/Wordmark";
 
 export default function Home() {
   return (
@@ -29,10 +30,8 @@ export default function Home() {
         {/* Always a dark scrim + light text here — this is about photo
             legibility, not page theme, so it doesn't follow dark mode. */}
         <div className="absolute inset-0 bg-gradient-to-t from-verde-escuro/70 via-verde-escuro/10 to-transparent" />
-        <div className="relative z-10 flex flex-col gap-3 px-6 pb-14 sm:px-10">
-          <p className="font-display text-3xl text-off-white sm:text-5xl">
-            {studio.name}
-          </p>
+        <div className="relative z-10 flex flex-col gap-4 px-6 pb-14 sm:px-10">
+          <Wordmark className="h-7 w-auto text-off-white sm:h-10" />
           <p className="max-w-md text-base text-off-white/90 sm:text-lg">
             {studio.tagline}
           </p>
