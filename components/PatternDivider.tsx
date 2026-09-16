@@ -48,7 +48,7 @@ export default function PatternDivider({
 }: {
   color?: string;
   className?: string;
-  orientation?: "horizontal" | "vertical";
+  orientation?: "horizontal" | "vertical" | "area";
   variant?: keyof typeof VARIANTS;
   repeat?: number;
   /** nativeScale variants only: uniform size multiplier (no distortion,
@@ -91,6 +91,28 @@ export default function PatternDivider({
       </pattern>
     </defs>
   );
+
+  if (orientation === "area") {
+    // Full-block background use (e.g. a low-opacity texture behind page
+    // content): tiles the pattern in its natural orientation across both
+    // axes, no rotation. preserveAspectRatio="slice" fills the container
+    // completely without stretching individual glyphs — any overflow is
+    // simply cropped, same principle as the native-scale strip.
+    const repeatX = repeat ?? 4;
+    const repeatY = Math.ceil(repeatX * (tileW / tileH) * 0.35);
+    return (
+      <svg
+        viewBox={`0 0 ${tileW * repeatX} ${tileH * repeatY}`}
+        preserveAspectRatio="xMidYMid slice"
+        className={`h-full w-full ${className}`}
+        style={{ color }}
+        aria-hidden="true"
+      >
+        {patternDef}
+        <rect width="100%" height="100%" fill={`url(#${id})`} />
+      </svg>
+    );
+  }
 
   if (orientation === "vertical" && nativeScale) {
     // Uniform scale (no preserveAspectRatio stretching, so no distortion):
