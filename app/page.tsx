@@ -42,19 +42,23 @@ export default function Home() {
             weave at native scale (rotated 90°, not squeezed thin), rather
             than the diamond/chevron strip. Off-white in light mode for
             contrast against the photo; azul-suave in dark mode, matching
-            the studio's own business-card pairing. */}
-        <PatternDivider
-          orientation="vertical"
-          variant="key"
-          color="var(--color-off-white)"
-          className="absolute inset-y-0 right-[50px] z-10 dark:hidden"
-        />
-        <PatternDivider
-          orientation="vertical"
-          variant="key"
-          color="var(--color-azul-suave)"
-          className="absolute inset-y-0 right-[50px] z-10 hidden dark:block"
-        />
+            the studio's own business-card pairing. Hidden below `sm`: at
+            202px native width it would swallow most of a phone screen and
+            collide with the hero text. */}
+        <div className="absolute inset-y-0 right-[50px] z-10 hidden sm:block">
+          <PatternDivider
+            orientation="vertical"
+            variant="key"
+            color="var(--color-off-white)"
+            className="h-full dark:hidden"
+          />
+          <PatternDivider
+            orientation="vertical"
+            variant="key"
+            color="var(--color-azul-suave)"
+            className="hidden h-full dark:block"
+          />
+        </div>
       </section>
 
       {/* Philosophy teaser */}
