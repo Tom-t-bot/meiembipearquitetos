@@ -31,7 +31,7 @@ export default function Home() {
             legibility, not page theme, so it doesn't follow dark mode. */}
         <div className="absolute inset-0 bg-gradient-to-t from-verde-escuro/70 via-verde-escuro/10 to-transparent" />
         <div className="relative z-10 flex flex-col gap-4 px-6 pb-14 sm:px-10">
-          <Wordmark className="h-7 w-auto text-off-white sm:h-10" />
+          <Wordmark className="h-7 w-auto text-off-white dark:text-azul-suave sm:h-10" />
           <p className="max-w-md text-base text-off-white/90 sm:text-lg">
             {studio.tagline}
           </p>

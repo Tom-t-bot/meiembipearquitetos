@@ -8,7 +8,7 @@ export default function Footer() {
 
   return (
     <footer className="mt-auto px-6 pb-10 sm:px-10">
-      <PatternDivider scale={0.3} className="mx-auto mb-10 max-w-xs opacity-70" />
+      <PatternDivider scale={0.55} className="mx-auto mb-10 max-w-5xl opacity-70" />
       <div className="mx-auto flex max-w-5xl flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex flex-col gap-4">
           <Image

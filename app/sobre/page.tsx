@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { studio } from "@/content/studio";
-import PatternDivider from "@/components/PatternDivider";
 
 export const metadata: Metadata = {
   title: "Sobre",
@@ -16,7 +15,6 @@ export default function Sobre() {
         <p className="font-display text-2xl text-foreground sm:text-3xl">
           {studio.tagline}
         </p>
-        <PatternDivider scale={0.3} className="max-w-[220px]" />
       </header>
 
       <section className="flex flex-col gap-6 text-base leading-relaxed text-foreground sm:text-lg">
