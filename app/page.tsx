@@ -38,18 +38,22 @@ export default function Home() {
           </p>
         </div>
         {/* Brand pattern as a continuous vertical strip along the hero's
-            edge, instead of a horizontal banner beneath it. Off-white in
-            light mode for contrast against the photo; azul-suave in dark
-            mode, matching the studio's own business-card pairing. */}
+            edge, instead of a horizontal banner beneath it — the Greek-key
+            weave at native scale (rotated 90°, not squeezed thin), rather
+            than the diamond/chevron strip. Off-white in light mode for
+            contrast against the photo; azul-suave in dark mode, matching
+            the studio's own business-card pairing. */}
         <PatternDivider
           orientation="vertical"
+          variant="key"
           color="var(--color-off-white)"
-          className="absolute inset-y-0 right-0 z-10 dark:hidden"
+          className="absolute inset-y-0 right-[50px] z-10 dark:hidden"
         />
         <PatternDivider
           orientation="vertical"
+          variant="key"
           color="var(--color-azul-suave)"
-          className="absolute inset-y-0 right-0 z-10 hidden dark:block"
+          className="absolute inset-y-0 right-[50px] z-10 hidden dark:block"
         />
       </section>
 
