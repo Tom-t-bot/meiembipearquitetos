@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { studio } from "@/content/studio";
+import SobreLead from "@/components/SobreLead";
 
 export const metadata: Metadata = {
   title: "Sobre",
@@ -10,11 +11,9 @@ export const metadata: Metadata = {
 
 export default function Sobre() {
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-16 px-6 py-20 sm:px-10">
+    <div className="mx-auto flex max-w-3xl flex-col gap-16 px-6 pt-44 pb-20 sm:px-10 sm:pt-56">
       <header className="flex flex-col gap-6">
-        <p className="font-display text-2xl text-foreground sm:text-3xl">
-          {studio.tagline}
-        </p>
+        <SobreLead tagline={studio.tagline} />
       </header>
 
       <section className="flex flex-col gap-6 text-base leading-relaxed text-foreground sm:text-lg">
