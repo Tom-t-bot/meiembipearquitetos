@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { studio } from "@/content/studio";
+import PatternDivider from "./PatternDivider";
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-auto border-t border-verde-escuro/10 px-6 py-10 sm:px-10">
+    <footer className="mt-auto px-6 pb-10 sm:px-10">
+      <PatternDivider className="mx-auto mb-10 max-w-xs opacity-70" />
       <div className="mx-auto flex max-w-5xl flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex flex-col gap-4">
           <Image

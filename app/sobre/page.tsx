@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { studio } from "@/content/studio";
+import PatternDivider from "@/components/PatternDivider";
 
 export const metadata: Metadata = {
   title: "Sobre",
@@ -10,10 +11,11 @@ export const metadata: Metadata = {
 export default function Sobre() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-16 px-6 py-20 sm:px-10">
-      <header className="flex flex-col gap-4">
+      <header className="flex flex-col gap-6">
         <p className="font-display text-2xl text-verde-escuro sm:text-3xl">
           {studio.tagline}
         </p>
+        <PatternDivider className="max-w-[220px]" />
       </header>
 
       <section className="flex flex-col gap-6 text-base leading-relaxed text-verde-escuro sm:text-lg">

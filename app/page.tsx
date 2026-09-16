@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { studio } from "@/content/studio";
 import { projects } from "@/content/projects";
+import PatternDivider from "@/components/PatternDivider";
 
 export default function Home() {
   return (
@@ -27,8 +28,10 @@ export default function Home() {
         </div>
       </section>
 
+      <PatternDivider className="max-w-xs mx-auto mt-10" />
+
       {/* Philosophy teaser */}
-      <section className="mx-auto flex max-w-2xl flex-col gap-6 px-6 py-20 text-center sm:px-10">
+      <section className="mx-auto flex max-w-2xl flex-col gap-6 px-6 py-16 text-center sm:px-10">
         <p className="text-lg leading-relaxed text-verde-escuro sm:text-xl">
           {studio.manifesto[0]}
         </p>
