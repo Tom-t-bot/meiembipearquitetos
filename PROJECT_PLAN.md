@@ -163,13 +163,13 @@ Every choice above avoids a recurring bill and avoids anything that needs a data
 
 ## 8. Build milestones
 
-1. **Foundation** — scaffold Next.js+TS+Tailwind, wire brand color/font tokens, deploy an empty shell to Vercel to prove the GitHub→Vercel pipeline end-to-end
-2. **Content prep** — consolidate the 4 image folders into one per-project structure, convert HEIC→webp, define the project JSON/MDX schema, placeholder copy wherever real copy is missing
-3. **Static pages** — Home, Sobre, Contato built against the section breakdown above, with placeholders
-4. **Portfolio** — Projetos grid + project detail template, wired to the 3 existing projects
-5. **Polish** — responsive QA, image optimization, SEO meta/OG/sitemap, accessibility pass, analytics wired in
-6. **Content swap** — replace placeholders once the studio supplies real bios/copy/metadata
-7. **Launch** — connect the purchased domain, verify SSL, final smoke test across devices
+1. **Foundation** ✅ — scaffold Next.js+TS+Tailwind, wire brand color/font tokens, deploy an empty shell to Vercel to prove the GitHub→Vercel pipeline end-to-end
+2. **Content prep** ✅ — consolidate the 4 image folders into one per-project structure, convert HEIC→webp, define the project schema, real studio content wired (no placeholders needed — the studio supplied real copy)
+3. **Static pages** ✅ — Home, Sobre, Contato built with real content: manifesto, founders/CAU, services, contact channels
+4. **Portfolio** ✅ — Projetos grid + project detail template (credits block, gallery, next/prev nav), wired to Mamede/Eduardo/Cabral
+5. **Polish** — in progress: responsive QA done (mobile + desktop breakpoints checked), SEO meta/OG/sitemap/robots.txt/JSON-LD done, accessibility (Esc-to-close menu, focus management) done, analytics not yet wired
+6. **Content swap** — remaining gap is just founders' bios + headshots, everything else is real
+7. **Launch** — connect the purchased domain once you've registered `meiembipe.arq.br`, verify SSL, final smoke test across devices
 8. **Backlog (Phase 2)** — only once there's a concrete need: archive/filter upgrade, blog, testimonials, etc.
 
 ---
