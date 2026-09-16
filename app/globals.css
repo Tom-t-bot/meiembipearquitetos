@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+:root {
+  --background: #d4ccbc;
+  --foreground: #17221c;
+
+  /* Meiembipe Arquitetos brand palette (see 00_ARQUIVOS_MARCA/02_PALETA) */
+  --color-off-white: #d4ccbc;
+  --color-verde-escuro: #17221c;
+  --color-terracota: #885931;
+  --color-azul-suave: #7799b8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-off-white: var(--color-off-white);
+  --color-verde-escuro: var(--color-verde-escuro);
+  --color-terracota: var(--color-terracota);
+  --color-azul-suave: var(--color-azul-suave);
+  --font-sans: var(--font-sora);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
