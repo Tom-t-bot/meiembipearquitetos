@@ -40,16 +40,15 @@ export default function Home() {
         {/* Brand pattern as a continuous vertical strip along the hero's
             edge, instead of a horizontal banner beneath it — the Greek-key
             weave at native scale (rotated 90°, not squeezed thin), rather
-            than the diamond/chevron strip. Off-white in light mode for
-            contrast against the photo; azul-suave in dark mode, matching
-            the studio's own business-card pairing. Hidden below `sm`: at
-            202px native width it would swallow most of a phone screen and
-            collide with the hero text. */}
+            than the diamond/chevron strip. Terracota in light mode,
+            azul-suave in dark mode, matching the studio's own business-card
+            pairing. Hidden below `sm`: at 202px native width it would
+            swallow most of a phone screen and collide with the hero text. */}
         <div className="absolute inset-y-0 right-[50px] z-10 hidden sm:block">
           <PatternDivider
             orientation="vertical"
             variant="key"
-            color="var(--color-off-white)"
+            color="var(--color-terracota)"
             className="h-full dark:hidden"
           />
           <PatternDivider

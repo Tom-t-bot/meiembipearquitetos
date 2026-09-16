@@ -66,13 +66,17 @@ export default function PatternDivider({
         id={id}
         x="0"
         y="0"
-        width={orientation === "horizontal" ? tileW : tileH}
-        height={orientation === "horizontal" ? tileH : tileW}
+        // Always the content's own natural (un-rotated) extents. SVG clips
+        // pattern content to this declared box *before* patternTransform
+        // ever runs — swapping width/height here for the vertical case (to
+        // "pre-account" for the rotation) was the bug: it clipped the row
+        // down to a ~202-unit-wide sliver that then repeated on its own
+        // short period, cutting glyph legs off mid-stroke at each seam
+        // where the next repeat's fresh copy butted up against it, reading
+        // as double-thickness. patternTransform alone handles the rotation.
+        width={tileW}
+        height={tileH}
         patternUnits="userSpaceOnUse"
-        // Transposes the tile (x,y) -> (y,x) so the same authored artwork —
-        // built assuming a horizontal run — reads correctly top-to-bottom
-        // instead, with no cropped/partial shapes at the seams since it's a
-        // real rotation of the whole tile.
         patternTransform={
           orientation === "vertical" ? "matrix(0,1,1,0,0,0)" : undefined
         }
