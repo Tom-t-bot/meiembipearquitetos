@@ -47,14 +47,12 @@ export default function Home() {
         <div className="absolute inset-y-0 right-[50px] z-10 hidden sm:block">
           <PatternDivider
             orientation="vertical"
-            variant="key"
             scale={0.65}
             color="var(--color-terracota)"
             className="h-full dark:hidden"
           />
           <PatternDivider
             orientation="vertical"
-            variant="key"
             scale={0.65}
             color="var(--color-azul-suave)"
             className="hidden h-full dark:block"
