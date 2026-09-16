@@ -3,6 +3,8 @@
 // pdftocairo, so the shapes are authentic — only the fill was swapped to
 // currentColor so it can follow the page's accent color (and light/dark
 // theme) instead of the file's baked-in terracota.
+import { useId } from "react";
+
 const TILE_W = 907;
 const TILE_H = 264.06;
 
@@ -17,10 +19,11 @@ export default function PatternDivider({
   orientation?: "horizontal" | "vertical";
   repeat?: number;
 }) {
-  const id =
-    orientation === "horizontal"
-      ? "meiembipe-pattern-divider-h"
-      : "meiembipe-pattern-divider-v";
+  // Unique per instance — two dividers on the same page (e.g. a light/dark
+  // pair) must not share a <pattern> id, or `fill="url(#id)"` resolves to
+  // whichever one the browser saw first and the other renders blank.
+  // (useId() includes colons, which aren't safe inside a url(#...) ref.)
+  const id = `meiembipe-pattern-divider-${useId().replace(/:/g, "")}`;
 
   const viewBox =
     orientation === "horizontal"
@@ -56,31 +59,31 @@ export default function PatternDivider({
           }
         >
           <defs>
-            <clipPath id="mp-clip-0">
+            <clipPath id={`${id}-clip-0`}>
               <path d="M 814 103 L 905.390625 103 L 905.390625 161 L 814 161 Z M 814 103 " />
             </clipPath>
-            <clipPath id="mp-clip-1">
+            <clipPath id={`${id}-clip-1`}>
               <path d="M 663 251 L 860 251 L 860 263.125 L 663 263.125 Z M 663 251 " />
             </clipPath>
-            <clipPath id="mp-clip-2">
+            <clipPath id={`${id}-clip-2`}>
               <path d="M 457 251 L 655 251 L 655 263.125 L 457 263.125 Z M 457 251 " />
             </clipPath>
-            <clipPath id="mp-clip-3">
+            <clipPath id={`${id}-clip-3`}>
               <path d="M 1.609375 103 L 93 103 L 93 161 L 1.609375 161 Z M 1.609375 103 " />
             </clipPath>
-            <clipPath id="mp-clip-4">
+            <clipPath id={`${id}-clip-4`}>
               <path d="M 252 251 L 450 251 L 450 263.125 L 252 263.125 Z M 252 251 " />
             </clipPath>
-            <clipPath id="mp-clip-5">
+            <clipPath id={`${id}-clip-5`}>
               <path d="M 47 251 L 244 251 L 244 263.125 L 47 263.125 Z M 47 251 " />
             </clipPath>
           </defs>
           <g fill="currentColor">
-            <g clipPath="url(#mp-clip-0)">
+            <g clipPath={`url(#${id}-clip-0)`}>
               <path d="M 814.050781 131.5625 L 859.722656 160.019531 L 905.390625 131.5625 L 859.722656 103.101562 Z M 814.050781 131.5625 " />
             </g>
             <path d="M 457.484375 103.101562 L 411.816406 131.5625 L 457.484375 160.019531 L 503.15625 131.5625 Z M 457.484375 103.101562 " />
-            <g clipPath="url(#mp-clip-1)">
+            <g clipPath={`url(#${id}-clip-1)`}>
               <path d="M 663.140625 263.125 L 859.722656 263.125 L 859.722656 251.105469 L 663.140625 251.105469 Z M 663.140625 263.125 " />
             </g>
             <path d="M 663.140625 12.015625 L 859.722656 12.015625 L 859.722656 0 L 663.140625 0 Z M 663.140625 12.015625 " />
@@ -94,7 +97,7 @@ export default function PatternDivider({
             <path d="M 858.113281 28.910156 L 851.488281 22.867188 L 771.613281 110.394531 L 778.238281 116.4375 Z M 858.113281 28.910156 " />
             <path d="M 752.773438 151.816406 L 746.691406 145.230469 L 659.632812 225.617188 L 665.71875 232.207031 Z M 752.773438 151.816406 " />
             <path d="M 770.089844 151.816406 L 857.144531 232.207031 L 863.230469 225.617188 L 776.171875 145.230469 Z M 770.089844 151.816406 " />
-            <g clipPath="url(#mp-clip-2)">
+            <g clipPath={`url(#${id}-clip-2)`}>
               <path d="M 457.488281 263.125 L 654.066406 263.125 L 654.066406 251.105469 L 457.488281 251.105469 Z M 457.488281 263.125 " />
             </g>
             <path d="M 457.488281 12.015625 L 654.066406 12.015625 L 654.066406 0 L 457.488281 0 Z M 457.488281 12.015625 " />
@@ -109,10 +112,10 @@ export default function PatternDivider({
             <path d="M 652.457031 28.910156 L 645.832031 22.867188 L 565.957031 110.394531 L 572.582031 116.4375 Z M 652.457031 28.910156 " />
             <path d="M 547.121094 151.816406 L 541.035156 145.230469 L 453.980469 225.617188 L 460.0625 232.207031 Z M 547.121094 151.816406 " />
             <path d="M 564.433594 151.816406 L 651.488281 232.207031 L 657.574219 225.617188 L 570.515625 145.230469 Z M 564.433594 151.816406 " />
-            <g clipPath="url(#mp-clip-3)">
+            <g clipPath={`url(#${id}-clip-3)`}>
               <path d="M 1.609375 131.5625 L 47.277344 160.019531 L 92.949219 131.5625 L 47.277344 103.101562 Z M 1.609375 131.5625 " />
             </g>
-            <g clipPath="url(#mp-clip-4)">
+            <g clipPath={`url(#${id}-clip-4)`}>
               <path d="M 252.933594 263.125 L 449.515625 263.125 L 449.515625 251.105469 L 252.933594 251.105469 Z M 252.933594 263.125 " />
             </g>
             <path d="M 252.933594 12.015625 L 449.515625 12.015625 L 449.515625 0 L 252.933594 0 Z M 252.933594 12.015625 " />
@@ -126,7 +129,7 @@ export default function PatternDivider({
             <path d="M 447.90625 28.910156 L 441.28125 22.867188 L 361.40625 110.394531 L 368.03125 116.4375 Z M 447.90625 28.910156 " />
             <path d="M 342.566406 151.816406 L 336.484375 145.230469 L 249.425781 225.617188 L 255.511719 232.207031 Z M 342.566406 151.816406 " />
             <path d="M 359.882812 151.816406 L 446.9375 232.207031 L 453.023438 225.617188 L 365.964844 145.230469 Z M 359.882812 151.816406 " />
-            <g clipPath="url(#mp-clip-5)">
+            <g clipPath={`url(#${id}-clip-5)`}>
               <path d="M 47.277344 263.125 L 243.859375 263.125 L 243.859375 251.105469 L 47.277344 251.105469 Z M 47.277344 263.125 " />
             </g>
             <path d="M 47.277344 12.015625 L 243.859375 12.015625 L 243.859375 0 L 47.277344 0 Z M 47.277344 12.015625 " />

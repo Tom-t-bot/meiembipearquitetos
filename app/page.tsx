@@ -38,11 +38,18 @@ export default function Home() {
           </p>
         </div>
         {/* Brand pattern as a continuous vertical strip along the hero's
-            edge, instead of a horizontal banner beneath it. */}
+            edge, instead of a horizontal banner beneath it. Off-white in
+            light mode for contrast against the photo; azul-suave in dark
+            mode, matching the studio's own business-card pairing. */}
         <PatternDivider
           orientation="vertical"
           color="var(--color-off-white)"
-          className="absolute inset-y-0 right-0 z-10"
+          className="absolute inset-y-0 right-0 z-10 dark:hidden"
+        />
+        <PatternDivider
+          orientation="vertical"
+          color="var(--color-azul-suave)"
+          className="absolute inset-y-0 right-0 z-10 hidden dark:block"
         />
       </section>
 
