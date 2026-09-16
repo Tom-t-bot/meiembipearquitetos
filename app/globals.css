@@ -1,19 +1,36 @@
 @import "tailwindcss";
 
-:root {
-  --background: #d4ccbc;
-  --foreground: #17221c;
+@custom-variant dark (&:where(.dark, .dark *));
 
+:root {
   /* Meiembipe Arquitetos brand palette (see 00_ARQUIVOS_MARCA/02_PALETA) */
   --color-off-white: #d4ccbc;
   --color-verde-escuro: #17221c;
   --color-terracota: #885931;
   --color-azul-suave: #7799b8;
+  /* Dark-mode background, extracted from the brand pattern file's dark
+     variant (00_ARQUIVOS_MARCA/06_PATTERN) — not one of the four named
+     palette colors, but the exact color used on the studio's own
+     dark-background applications (e.g. the business card mockups). */
+  --color-dark-navy: #00283b;
+
+  /* Semantic tokens: these are what components actually use, so the
+     whole site re-themes by only changing these two blocks. */
+  --background: var(--color-off-white);
+  --foreground: var(--color-verde-escuro);
+  --accent: var(--color-terracota);
+}
+
+.dark {
+  --background: var(--color-dark-navy);
+  --foreground: var(--color-off-white);
+  --accent: var(--color-azul-suave);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
   --color-off-white: var(--color-off-white);
   --color-verde-escuro: var(--color-verde-escuro);
   --color-terracota: var(--color-terracota);
@@ -31,4 +48,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }

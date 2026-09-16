@@ -38,7 +38,7 @@ export default async function ProjectDetail({ params }: Props) {
       <div className="px-6 pt-8 sm:px-10">
         <Link
           href="/projetos"
-          className="text-sm text-verde-escuro/60 hover:text-terracota"
+          className="text-sm text-foreground/60 hover:text-accent"
         >
           ← Projetos
         </Link>
@@ -57,28 +57,28 @@ export default async function ProjectDetail({ params }: Props) {
 
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-6 py-12 sm:px-10">
         <div className="flex flex-col gap-2">
-          <h1 className="font-display text-3xl text-verde-escuro sm:text-4xl">
+          <h1 className="font-display text-3xl text-foreground sm:text-4xl">
             {project.name}
           </h1>
-          <p className="text-sm uppercase tracking-wide text-verde-escuro/60">
+          <p className="text-sm uppercase tracking-wide text-foreground/60">
             {project.category}
           </p>
         </div>
 
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-verde-escuro/10 py-6 text-sm sm:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-foreground/10 py-6 text-sm sm:grid-cols-4">
           <div>
-            <dt className="text-verde-escuro/50">Arquitetos</dt>
-            <dd className="text-verde-escuro">
+            <dt className="text-foreground/50">Arquitetos</dt>
+            <dd className="text-foreground">
               {studio.founders.map((f) => f.name.split(" ")[0]).join(" & ")}
             </dd>
           </div>
           <div>
-            <dt className="text-verde-escuro/50">Categoria</dt>
-            <dd className="text-verde-escuro">{project.category}</dd>
+            <dt className="text-foreground/50">Categoria</dt>
+            <dd className="text-foreground">{project.category}</dd>
           </div>
           <div>
-            <dt className="text-verde-escuro/50">Status</dt>
-            <dd className="text-verde-escuro">{project.status}</dd>
+            <dt className="text-foreground/50">Status</dt>
+            <dd className="text-foreground">{project.status}</dd>
           </div>
         </dl>
       </div>
@@ -99,25 +99,25 @@ export default async function ProjectDetail({ params }: Props) {
         </div>
       )}
 
-      <div className="flex flex-col items-center gap-6 border-t border-verde-escuro/10 px-6 py-16 text-center sm:px-10">
-        <p className="font-display text-xl text-verde-escuro">
+      <div className="flex flex-col items-center gap-6 border-t border-foreground/10 px-6 py-16 text-center sm:px-10">
+        <p className="font-display text-xl text-foreground">
           Gostou? Vamos criar o seu projeto.
         </p>
         <a
           href={studio.contact.whatsapp}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full bg-verde-escuro px-6 py-3 text-sm text-off-white transition hover:bg-terracota"
+          className="rounded-full bg-foreground px-6 py-3 text-sm text-background transition hover:bg-accent"
         >
           Fale conosco
         </a>
       </div>
 
-      <div className="flex items-center justify-between border-t border-verde-escuro/10 px-6 py-6 text-sm sm:px-10">
-        <Link href={`/projetos/${prev.slug}`} className="text-verde-escuro hover:text-terracota">
+      <div className="flex items-center justify-between border-t border-foreground/10 px-6 py-6 text-sm sm:px-10">
+        <Link href={`/projetos/${prev.slug}`} className="text-foreground hover:text-accent">
           ← {prev.name}
         </Link>
-        <Link href={`/projetos/${next.slug}`} className="text-verde-escuro hover:text-terracota">
+        <Link href={`/projetos/${next.slug}`} className="text-foreground hover:text-accent">
           {next.name} →
         </Link>
       </div>

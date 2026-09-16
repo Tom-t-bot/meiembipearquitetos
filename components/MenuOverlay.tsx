@@ -37,13 +37,13 @@ export default function MenuOverlay({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-off-white">
+    <div className="fixed inset-0 z-50 flex flex-col bg-background">
       <div className="flex items-center justify-end px-6 py-6 sm:px-10">
         <button
           ref={closeRef}
           onClick={onClose}
           aria-label="Fechar menu"
-          className="text-3xl text-verde-escuro"
+          className="text-3xl text-foreground"
         >
           &times;
         </button>
@@ -54,18 +54,18 @@ export default function MenuOverlay({
             key={link.href}
             href={link.href}
             onClick={onClose}
-            className="font-display text-3xl text-verde-escuro transition hover:text-terracota sm:text-4xl"
+            className="font-display text-3xl text-foreground transition hover:text-accent sm:text-4xl"
           >
             {link.label}
           </Link>
         ))}
       </nav>
-      <div className="flex items-center justify-center gap-6 pb-10 text-sm text-verde-escuro">
+      <div className="flex items-center justify-center gap-6 pb-10 text-sm text-foreground">
         <a
           href={studio.contact.instagram}
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:text-terracota"
+          className="hover:text-accent"
         >
           Instagram
         </a>
@@ -73,7 +73,7 @@ export default function MenuOverlay({
           href={studio.contact.whatsapp}
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:text-terracota"
+          className="hover:text-accent"
         >
           WhatsApp
         </a>

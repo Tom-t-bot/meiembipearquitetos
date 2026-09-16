@@ -7,16 +7,27 @@ import PatternDivider from "@/components/PatternDivider";
 export default function Home() {
   return (
     <div className="flex flex-col">
-      {/* Hero */}
+      {/* Hero — day shot in light mode, night shot in dark mode (both are
+          the same Mamede facade angle, so the swap is a straight cut). */}
       <section className="relative flex h-[85vh] min-h-[520px] items-end overflow-hidden">
         <Image
-          src="/projects/cabral/cabral-01.webp"
-          alt="Projeto Cabral, Meiembipe Arquitetos"
+          src="/projects/mamede/mamede-01.webp"
+          alt="Projeto Mamede, Meiembipe Arquitetos"
           fill
           priority
           sizes="100vw"
-          className="object-cover"
+          className="object-cover dark:hidden"
         />
+        <Image
+          src="/projects/mamede/mamede-02.webp"
+          alt="Projeto Mamede, Meiembipe Arquitetos"
+          fill
+          priority
+          sizes="100vw"
+          className="hidden object-cover dark:block"
+        />
+        {/* Always a dark scrim + light text here — this is about photo
+            legibility, not page theme, so it doesn't follow dark mode. */}
         <div className="absolute inset-0 bg-gradient-to-t from-verde-escuro/70 via-verde-escuro/10 to-transparent" />
         <div className="relative z-10 flex flex-col gap-3 px-6 pb-14 sm:px-10">
           <p className="font-display text-3xl text-off-white sm:text-5xl">
@@ -26,18 +37,23 @@ export default function Home() {
             {studio.tagline}
           </p>
         </div>
+        {/* Brand pattern as a continuous vertical strip along the hero's
+            edge, instead of a horizontal banner beneath it. */}
+        <PatternDivider
+          orientation="vertical"
+          color="var(--color-off-white)"
+          className="absolute inset-y-0 right-0 z-10"
+        />
       </section>
 
-      <PatternDivider className="max-w-xs mx-auto mt-10" />
-
       {/* Philosophy teaser */}
-      <section className="mx-auto flex max-w-2xl flex-col gap-6 px-6 py-16 text-center sm:px-10">
-        <p className="text-lg leading-relaxed text-verde-escuro sm:text-xl">
+      <section className="mx-auto flex max-w-2xl flex-col gap-6 px-6 py-20 text-center sm:px-10">
+        <p className="text-lg leading-relaxed text-foreground sm:text-xl">
           {studio.manifesto[0]}
         </p>
         <Link
           href="/sobre"
-          className="font-display text-sm tracking-wide text-terracota hover:text-verde-escuro"
+          className="font-display text-sm tracking-wide text-accent hover:text-foreground"
         >
           Conheça o estúdio →
         </Link>
@@ -45,7 +61,7 @@ export default function Home() {
 
       {/* Featured projects */}
       <section className="px-6 pb-20 sm:px-10">
-        <h2 className="font-display mb-8 text-xl text-verde-escuro sm:text-2xl">
+        <h2 className="font-display mb-8 text-xl text-foreground sm:text-2xl">
           Projetos
         </h2>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
@@ -55,7 +71,7 @@ export default function Home() {
               href={`/projetos/${project.slug}`}
               className="group flex flex-col gap-3"
             >
-              <div className="relative aspect-[4/5] overflow-hidden bg-verde-escuro/5">
+              <div className="relative aspect-[4/5] overflow-hidden bg-foreground/5">
                 <Image
                   src={project.cover}
                   alt={project.name}
@@ -65,10 +81,10 @@ export default function Home() {
                 />
               </div>
               <div className="flex items-baseline justify-between">
-                <span className="font-display text-sm text-verde-escuro">
+                <span className="font-display text-sm text-foreground">
                   {project.name}
                 </span>
-                <span className="text-xs uppercase tracking-wide text-verde-escuro/60">
+                <span className="text-xs uppercase tracking-wide text-foreground/60">
                   {project.category}
                 </span>
               </div>
@@ -78,12 +94,12 @@ export default function Home() {
       </section>
 
       {/* Services strip */}
-      <section className="border-y border-verde-escuro/10 px-6 py-10 sm:px-10">
+      <section className="border-y border-foreground/10 px-6 py-10 sm:px-10">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-x-10 gap-y-3">
           {studio.services.map((service) => (
             <span
               key={service}
-              className="font-display text-sm text-verde-escuro sm:text-base"
+              className="font-display text-sm text-foreground sm:text-base"
             >
               {service}
             </span>
@@ -93,7 +109,7 @@ export default function Home() {
 
       {/* CTA band */}
       <section className="flex flex-col items-center gap-6 px-6 py-20 text-center sm:px-10">
-        <p className="font-display max-w-md text-xl text-verde-escuro sm:text-2xl">
+        <p className="font-display max-w-md text-xl text-foreground sm:text-2xl">
           Vamos conversar sobre o seu projeto.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">
@@ -101,13 +117,13 @@ export default function Home() {
             href={studio.contact.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-verde-escuro px-6 py-3 text-sm text-off-white transition hover:bg-terracota"
+            className="rounded-full bg-foreground px-6 py-3 text-sm text-background transition hover:bg-accent"
           >
             WhatsApp
           </a>
           <a
             href={`mailto:${studio.contact.email}`}
-            className="rounded-full border border-verde-escuro/30 px-6 py-3 text-sm text-verde-escuro transition hover:bg-verde-escuro hover:text-off-white"
+            className="rounded-full border border-foreground/30 px-6 py-3 text-sm text-foreground transition hover:bg-foreground hover:text-background"
           >
             {studio.contact.email}
           </a>

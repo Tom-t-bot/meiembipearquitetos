@@ -16,37 +16,44 @@ export default function Footer() {
             alt="Meiembipe Arquitetos"
             width={280}
             height={70}
-            className="h-auto w-40"
+            className="h-auto w-40 dark:hidden"
           />
-          <p className="max-w-xs text-sm text-verde-escuro/70">
+          <Image
+            src="/brand/logo-off-white.png"
+            alt="Meiembipe Arquitetos"
+            width={280}
+            height={70}
+            className="hidden h-auto w-40 dark:block"
+          />
+          <p className="max-w-xs text-sm text-foreground/70">
             {studio.contact.address}
           </p>
         </div>
 
-        <nav className="flex flex-col gap-2 text-sm text-verde-escuro">
-          <Link href="/" className="hover:text-terracota">
+        <nav className="flex flex-col gap-2 text-sm text-foreground">
+          <Link href="/" className="hover:text-accent">
             Home
           </Link>
-          <Link href="/projetos" className="hover:text-terracota">
+          <Link href="/projetos" className="hover:text-accent">
             Projetos
           </Link>
-          <Link href="/sobre" className="hover:text-terracota">
+          <Link href="/sobre" className="hover:text-accent">
             Sobre
           </Link>
-          <Link href="/contato" className="hover:text-terracota">
+          <Link href="/contato" className="hover:text-accent">
             Contato
           </Link>
         </nav>
 
-        <div className="flex flex-col gap-2 text-sm text-verde-escuro">
-          <a href={`mailto:${studio.contact.email}`} className="hover:text-terracota">
+        <div className="flex flex-col gap-2 text-sm text-foreground">
+          <a href={`mailto:${studio.contact.email}`} className="hover:text-accent">
             {studio.contact.email}
           </a>
           <a
             href={studio.contact.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-terracota"
+            className="hover:text-accent"
           >
             WhatsApp
           </a>
@@ -54,14 +61,14 @@ export default function Footer() {
             href={studio.contact.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-terracota"
+            className="hover:text-accent"
           >
             Instagram
           </a>
         </div>
       </div>
 
-      <div className="mx-auto mt-10 flex max-w-5xl flex-col gap-2 border-t border-verde-escuro/10 pt-6 text-xs text-verde-escuro/60 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto mt-10 flex max-w-5xl flex-col gap-2 border-t border-foreground/10 pt-6 text-xs text-foreground/60 sm:flex-row sm:items-center sm:justify-between">
         <p>
           © {year} {studio.name}. Todos os direitos reservados.
         </p>

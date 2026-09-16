@@ -12,7 +12,7 @@ export default function Projetos() {
   return (
     <div className="px-6 py-20 sm:px-10">
       <div className="mx-auto mb-12 max-w-2xl text-center">
-        <p className="text-base leading-relaxed text-verde-escuro sm:text-lg">
+        <p className="text-base leading-relaxed text-foreground sm:text-lg">
           Cada projeto nasce do encontro entre o lugar, as pessoas e a
           paisagem. Abaixo, uma seleção do trabalho da Meiembipe.
         </p>
@@ -25,7 +25,7 @@ export default function Projetos() {
             href={`/projetos/${project.slug}`}
             className="group flex flex-col gap-3"
           >
-            <div className="relative aspect-[4/5] overflow-hidden bg-verde-escuro/5">
+            <div className="relative aspect-[4/5] overflow-hidden bg-foreground/5">
               <Image
                 src={project.cover}
                 alt={project.name}
@@ -35,10 +35,10 @@ export default function Projetos() {
               />
             </div>
             <div className="flex items-baseline justify-between">
-              <span className="font-display text-sm text-verde-escuro">
+              <span className="font-display text-sm text-foreground">
                 {project.name}
               </span>
-              <span className="text-xs uppercase tracking-wide text-verde-escuro/60">
+              <span className="text-xs uppercase tracking-wide text-foreground/60">
                 {project.category}
               </span>
             </div>
