@@ -27,12 +27,13 @@ export default function Home() {
           sizes="100vw"
           className="hidden object-cover dark:block"
         />
-        {/* Always a dark scrim + light text here — this is about photo
-            legibility, not page theme, so it doesn't follow dark mode. */}
+        {/* Dark scrim always on — this is about photo legibility, not page
+            theme. Wordmark and tagline do follow theme now, matching the
+            pattern's light blue in dark mode. */}
         <div className="absolute inset-0 bg-gradient-to-t from-verde-escuro/70 via-verde-escuro/10 to-transparent" />
         <div className="relative z-10 flex flex-col gap-4 px-6 pb-14 sm:px-10">
           <Wordmark className="h-7 w-auto text-off-white dark:text-azul-suave sm:h-10" />
-          <p className="max-w-md text-base text-off-white/90 sm:text-lg">
+          <p className="max-w-md text-base text-off-white/90 dark:text-azul-suave sm:text-lg">
             {studio.tagline}
           </p>
         </div>
