@@ -44,12 +44,17 @@ export default function PatternDivider({
   orientation = "horizontal",
   variant = "lattice",
   repeat,
+  scale = 1,
 }: {
   color?: string;
   className?: string;
   orientation?: "horizontal" | "vertical";
   variant?: keyof typeof VARIANTS;
   repeat?: number;
+  /** nativeScale variants only: uniform size multiplier (no distortion,
+   * since both axes scale together) — e.g. 0.6 for a thinner strip. The
+   * repeat count auto-extends to keep covering the same real height. */
+  scale?: number;
 }) {
   // Unique per instance — two dividers on the same page (e.g. a light/dark
   // pair) must not share a <pattern> id, or `fill="url(#id)"` resolves to
@@ -88,17 +93,25 @@ export default function PatternDivider({
   );
 
   if (orientation === "vertical" && nativeScale) {
-    // True 1:1 scale: the SVG's own pixel size matches its viewBox exactly
-    // (no preserveAspectRatio stretching), sized tall enough to outrun any
-    // realistic container height, then simply cropped by the overflow-
-    // hidden wrapper — so the pattern never gets stretched or squeezed.
-    const repeatCount = repeat ?? 3;
+    // Uniform scale (no preserveAspectRatio stretching, so no distortion):
+    // the viewBox stays in native units, while the SVG's own CSS pixel
+    // size is that same box multiplied by `scale` in both dimensions —
+    // shrinking or growing the whole tile together rather than squeezing
+    // one axis. Sized (and, for thinner scales, repeated further) to
+    // comfortably outrun any realistic container height, then simply
+    // cropped by the overflow-hidden wrapper.
+    const MIN_COVERAGE_PX = 5000;
+    const repeatCount =
+      repeat ?? Math.max(3, Math.ceil(MIN_COVERAGE_PX / (tileW * scale)));
     const height = tileW * repeatCount;
     return (
-      <div className={`overflow-hidden ${className}`} style={{ width: thickness }}>
+      <div
+        className={`overflow-hidden ${className}`}
+        style={{ width: thickness * scale }}
+      >
         <svg
-          width={thickness}
-          height={height}
+          width={thickness * scale}
+          height={height * scale}
           viewBox={`0 0 ${thickness} ${height}`}
           style={{ color }}
           aria-hidden="true"

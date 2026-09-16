@@ -48,12 +48,14 @@ export default function Home() {
           <PatternDivider
             orientation="vertical"
             variant="key"
+            scale={0.65}
             color="var(--color-terracota)"
             className="h-full dark:hidden"
           />
           <PatternDivider
             orientation="vertical"
             variant="key"
+            scale={0.65}
             color="var(--color-azul-suave)"
             className="hidden h-full dark:block"
           />
