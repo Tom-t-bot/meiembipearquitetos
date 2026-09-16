@@ -128,9 +128,9 @@ Every choice above avoids a recurring bill and avoids anything that needs a data
 
 ## 6. Domain & DNS guidance
 
-- **Confirmed domain: `meiembipe.arq.br`** — `.arq.br` is Registro.br's restricted TLD for professionals registered with CAU (Conselho de Arquitetura e Urbanismo), which fits perfectly since both founders have valid CAU numbers. Registered the same way as any `.br` domain, via Registro.br, ~R$40/year; expect Registro.br to validate the CAU registration as part of registration.
-- Once purchased: add the domain in **Vercel → Project → Settings → Domains**. Vercel will display the exact current DNS records to add at Registro.br (typically an A record for the apex domain and a CNAME for `www`, or delegate nameservers to Vercel directly) — use whatever Vercel shows at setup time as the source of truth.
-- Registro.br validation/propagation can take 24–48h — factor that into launch timing. (Plan is Vercel first, domain DNS after — matches the order already chosen.)
+- **Confirmed domain: `meiembipe.arq.br`** — `.arq.br` is Registro.br's restricted TLD for professionals registered with CAU (Conselho de Arquitetura e Urbanismo), which fits perfectly since both founders have valid CAU numbers. Registered via Registro.br, ~R$40/year.
+- **Registered, DNS delegated to Vercel** — Registro.br's nameservers were initially set to a UOLHost "service provider" association that neither of us chose (auto-selected during registration); that was cancelled. The domain's nameservers now point directly to `ns1.vercel-dns.com` / `ns2.vercel-dns.com`, so Vercel owns the whole DNS zone — no manual A/CNAME records needed. Registro.br flagged a ~2h transition window for this to take effect on their end.
+- Remaining step: add `meiembipe.arq.br` (and optionally `www.meiembipe.arq.br`) under **Vercel → Project → Settings → Domains** if not already added — Vercel auto-detects the delegated nameservers and provisions DNS + SSL once it shows "Valid Configuration."
 
 ---
 
