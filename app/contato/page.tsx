@@ -24,7 +24,7 @@ export default function Contato() {
         </a>
         <a
           href={`mailto:${studio.contact.email}`}
-          className="w-64 rounded-full border border-foreground/30 px-6 py-3 text-sm text-foreground transition hover:bg-foreground hover:text-background"
+          className="w-64 break-words rounded-full border border-foreground/30 px-6 py-3 text-sm text-foreground transition hover:bg-foreground hover:text-background"
         >
           {studio.contact.email}
         </a>
