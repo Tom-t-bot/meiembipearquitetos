@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { studio } from "@/content/studio";
 import PatternDivider from "@/components/PatternDivider";
@@ -44,7 +45,15 @@ export default function Sobre() {
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
           {studio.founders.map((founder) => (
             <div key={founder.cau} className="flex flex-col gap-1">
-              <div className="mb-3 aspect-square w-24 rounded-full bg-foreground/10" />
+              <div className="relative mb-3 aspect-square w-24 overflow-hidden rounded-full bg-foreground/10">
+                <Image
+                  src={founder.photo}
+                  alt={founder.name}
+                  fill
+                  sizes="96px"
+                  className="object-cover"
+                />
+              </div>
               <p className="font-display text-lg text-foreground">
                 {founder.name}
               </p>

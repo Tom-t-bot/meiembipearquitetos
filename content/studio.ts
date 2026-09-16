@@ -12,8 +12,18 @@ export const studio = {
   ],
   services: ["Residencial", "Comercial", "Interiores", "Paisagismo"],
   founders: [
-    { name: "Matheus Mansur Elias", cau: "A128155-0", bio: null },
-    { name: "João Henrique Garcia Camisão", cau: "A313670-1", bio: null },
+    {
+      name: "Matheus Mansur Elias",
+      cau: "A128155-0",
+      bio: null,
+      photo: "/team/matheus.webp",
+    },
+    {
+      name: "João Henrique Garcia Camisão",
+      cau: "A313670-1",
+      bio: null,
+      photo: "/team/joao.webp",
+    },
   ],
   contact: {
     address: "Rua Vereador Jacob Knabben da Silva, 3050, Pagani, Palhoça/SC",
