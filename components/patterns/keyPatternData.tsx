@@ -5,9 +5,16 @@
 // paths below all fall within y: 0-202 of the original page) since that's
 // all a single seamless tile needs — the rest was duplicate geometry.
 //
-// Native tile size, before any rotation: 1698.3 wide x 202 tall.
+// Native tile size, before any rotation: 1706.642578125 wide x 202 tall.
+// The row holds 9 repeats of a ~189.627-unit motif (measured from the
+// paths' own x-offsets: 1517.015625 / 8 ≈ 189.626953125). The PDF page's
+// declared width (1698.3) was cropped to the last *visible* pixel of the
+// 9th repeat rather than to a full period, so tiling at 1698.3 butted the
+// last leg against the first leg of the next tile with almost no gap —
+// visible as a seam wherever the pattern repeats. Using 9× the true period
+// restores the same spacing the motif has everywhere else.
 
-export const KEY_TILE_W = 1698.3;
+export const KEY_TILE_W = 1706.642578125;
 export const KEY_TILE_H = 202;
 
 export function KeyPatternDefs({ id }: { id: string }) {
