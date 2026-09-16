@@ -95,18 +95,19 @@ Not built in v1 (see Section 3 Phase 2): `/acervo` (full searchable archive), `/
 
 | Item | Status | Owner |
 |---|---|---|
-| Founders' names, bios, headshots, CAU registration numbers | Missing | Studio |
-| Studio tagline / positioning line | Missing | Studio |
-| Confirmed service scope (residential-only vs. +comercial/interiores) | Missing | Studio |
-| Project naming decision — real client surnames vs. invented names (privacy norm in this industry, see Marchetti Bonetti's "Casa Nórdica" style) | Missing | Studio |
+| Founders' names + CAU registration numbers | **Confirmed** — see Section 10 | — |
+| Founders' bios, headshots | Still missing | Studio |
+| Studio tagline / manifesto | **Confirmed** — see Section 10 | — |
+| Confirmed service scope | **Confirmed**: Residencial, Comercial, Interiores, Paisagismo | — |
+| Project naming decision | **Confirmed** — use real names as-is: Mamede, Eduardo, Cabral | — |
 | Per-project narrative/concept copy | Missing — only images exist today | Studio |
-| Per-project metadata (cidade/estado, área m², ano, status) | Missing | Studio |
-| Final photography vs. renders — timeline | Unclear | Studio |
-| WhatsApp number, studio email, Instagram handle | Missing | Studio |
-| Domain name decision | Pending — user registering separately | You |
-| Norvas font — demo file, needs license or substitute | Blocking for display type | You/Studio |
-| Brand deck (161MB PDF) — too large to auto-read | Needs manual export of key slides, or a tone/voice summary | You |
-| 4 duplicate `01_IMG_PROJETOS*` folders, `.HEIC`/zipped originals | Needs consolidation + conversion to `.webp`/`.jpg` | Mechanical — can be done once approved |
+| Per-project metadata (cidade/estado, área m², ano, status) | Explicitly deprioritized by the studio — not important for v1 | — |
+| Final photography vs. renders | **Confirmed** — sticking with renders for v1, no photography timeline | — |
+| WhatsApp number, studio email, Instagram handle | **Confirmed** — see Section 10 | — |
+| Domain name decision | **Confirmed**: `meiembipe.arq.br` — user registers, connects DNS after Vercel is live | You |
+| Norvas font — demo file, needs license or substitute | **Resolved** — Archivo (500, `wdth 125`) confirmed as a close, free, open-license match; see Section 10 | — |
+| Brand deck (161MB PDF) — too large to auto-read | Largely superseded by the manifesto text now supplied directly; only revisit if there's *visual* layout guidance in it worth mining | Optional |
+| 4 duplicate `01_IMG_PROJETOS*` folders, `.HEIC`/zipped originals | **Done** — see Section 10 for what was found and how it was resolved | — |
 
 ---
 
@@ -115,7 +116,7 @@ Not built in v1 (see Section 3 Phase 2): `/acervo` (full searchable archive), `/
 - **Framework**: Next.js (App Router) + TypeScript
 - **Styling**: Tailwind CSS, theme tokens set to the exact brand hex values
 - **Content**: local MDX/JSON per project in the repo — no headless CMS at this scale, zero recurring cost, no extra login for the studio to manage. (If the architects want to edit content themselves without touching code later, revisit a free-tier CMS like Sanity as a Phase 2 upgrade.)
-- **Fonts**: Sora via `next/font/google`; Norvas held back until licensed — use a comparable licensed display face as placeholder
+- **Fonts**: Sora (body/UI) + **Archivo** (display/headlines) via `next/font/google`, both fully open-license (SIL OFL) and free for commercial use. Archivo at weight 500 with `font-variation-settings: 'wdth' 125` was visually tested against the actual Norvas demo file and is a close structural match (same geometric squared letterforms, same weight, same proportions) — Norvas itself is dropped, since its only local file is an unlicensed demo cut.
 - **Images**: `next/image`, pre-compressed WebP sources, blur placeholders
 - **Forms**: WhatsApp deep link + `mailto:` as primary CTAs (free, no backend); if a real form is wanted, a free-tier handler (Web3Forms or Formspree) rather than custom backend
 - **Hosting**: Vercel Hobby tier, deployed from GitHub, automatic PR preview deploys
@@ -127,10 +128,9 @@ Every choice above avoids a recurring bill and avoids anything that needs a data
 
 ## 6. Domain & DNS guidance
 
-- Standard choice for a Brazilian studio: **`.com.br` via Registro.br** (~R$40/year, requires CPF/CNPJ). Alternative: `.com` via Cloudflare Registrar (sold at-cost, no markup) or Namecheap (~$10–15/year).
-- Consider reserving both `meiembipe.com.br` and `meiembipearquitetos.com.br` if cheap/available, and redirecting one to the other.
-- Once purchased: add the domain in **Vercel → Project → Settings → Domains**. Vercel will display the exact current DNS records to add at your registrar (typically an A record for the apex domain and a CNAME for `www`, or you can delegate nameservers to Vercel directly) — use whatever Vercel shows at setup time as the source of truth, not fixed values written here.
-- Registro.br validation/propagation can take 24–48h — factor that into launch timing.
+- **Confirmed domain: `meiembipe.arq.br`** — `.arq.br` is Registro.br's restricted TLD for professionals registered with CAU (Conselho de Arquitetura e Urbanismo), which fits perfectly since both founders have valid CAU numbers. Registered the same way as any `.br` domain, via Registro.br, ~R$40/year; expect Registro.br to validate the CAU registration as part of registration.
+- Once purchased: add the domain in **Vercel → Project → Settings → Domains**. Vercel will display the exact current DNS records to add at Registro.br (typically an A record for the apex domain and a CNAME for `www`, or delegate nameservers to Vercel directly) — use whatever Vercel shows at setup time as the source of truth.
+- Registro.br validation/propagation can take 24–48h — factor that into launch timing. (Plan is Vercel first, domain DNS after — matches the order already chosen.)
 
 ---
 
@@ -174,19 +174,67 @@ Every choice above avoids a recurring bill and avoids anything that needs a data
 
 ---
 
-## 9. Open questions before build starts
+## 9. Open questions — status
 
-1. Both architects' full names, short bios, headshots, and CAU registration numbers?
-2. One-line studio positioning/tagline?
-3. Services to list — residential only, or also comercial/interiores?
-4. Can we publish client surnames (Mamede, Cabral, "Eduardo") as project names, or do we need invented names like "Casa Nórdica" for privacy?
-5. Narrative copy and exact metadata (cidade/estado, área, ano, status) for each of the 3 projects?
-6. Is final photography coming later, or are the renders the permanent images?
-7. WhatsApp number, studio email, and Instagram handle to feature?
-8. Norvas license — buy it, or pick a substitute display font?
-9. Can you export a few key slides from the 161MB brand deck (or summarize its voice/tone guidance) so it can inform copy and layout?
-10. Any domain name(s) already decided, so DNS guidance can be made concrete?
+Only one item from the original list is still open:
+
+1. ~~Both architects' full names, CAU registration numbers~~ → **Confirmed**, see Section 10
+2. ~~One-line studio positioning/tagline~~ → **Confirmed**, see Section 10
+3. ~~Services to list~~ → **Confirmed**: Residencial, Comercial, Interiores, Paisagismo
+4. ~~Project naming~~ → **Confirmed**: use real names as-is
+5. ~~Narrative copy and exact per-project metadata~~ → **Deprioritized by the studio**, not needed for v1
+6. ~~Final photography vs. renders~~ → **Confirmed**: renders for now
+7. ~~WhatsApp/email/Instagram~~ → **Confirmed**, see Section 10
+8. ~~Norvas license or substitute~~ → **Resolved**: Archivo (free) replaces it
+9. ~~Brand deck slides~~ → largely moot now that the manifesto text is in hand
+10. ~~Domain~~ → **Confirmed**: `meiembipe.arq.br`
+
+**Still open: architects' bios and headshots.** Everything else needed to proceed is in hand.
 
 ---
 
-**Status: plan complete, awaiting approval.** Once confirmed (or answered as best you can for now), next step is Milestone 1 — repo scaffold and an empty deploy to Vercel to prove the pipeline works before any real design goes in.
+## 10. Confirmed studio content (reference)
+
+**Manifesto / tagline**
+> Meiembipe: Arquitetura que nasce da natureza.
+
+> Acreditamos que a arquitetura nasce do encontro. Entre a terra e o mar. Entre o natural e o construído. Entre o que se sonha e o que se torna real.
+> Meiembipe carrega origem. Um nome que vem da história, do território, daquilo que já existia antes de qualquer traço. É mais do que construir — é respeitar, compreender e transformar.
+> Projetamos espaços que não são replicáveis. Cada linha, cada escolha, cada detalhe existe por um motivo: traduzir pessoas em forma, em matéria, em experiência.
+> Para nós, arquitetura não é apenas estética. É conexão. É inteligência. É responsabilidade com o ambiente e com o futuro.
+> Buscamos o equilíbrio entre técnica e sensibilidade. Entre precisão e fluidez. Entre permanência e transformação.
+> Criamos com propósito. Executamos com compromisso. E entregamos com verdade.
+> Porque acreditamos que bons projetos constroem mais do que espaços — constroem relações, memórias e legados.
+> Meiembipe. Arquitetura que nasce da natureza.
+
+This is strong, ready-to-use copy for the Sobre page hero/philosophy section, and the tagline works well as the Home hero line.
+
+**Founders** (bios still pending)
+- Matheus Mansur Elias — CAU A128155-0
+- João Henrique Garcia Camisão — CAU A313670-1
+
+*(CPFs were provided but are deliberately not stored in this repo or any site content — they're personal tax IDs, not meant for public display, and aren't needed for anything in this plan. Only CAU numbers, which Brazilian architects are expected to display professionally, are used.)*
+
+**Contact**
+- Endereço: Rua Vereador Jacob Knabben da Silva, 3050, Pagani, Palhoça/SC
+- Email: meiembipearquitetos@gmail.com
+- WhatsApp: wa.me/5548984134001
+- Instagram: [@meiembipearquitetos](https://www.instagram.com/meiembipearquitetos/)
+
+**Services**: Residencial, Comercial, Interiores, Paisagismo
+
+**Projects** (use real names as-is, no pseudonyms): Mamede, Eduardo, Cabral
+
+**Domain**: `meiembipe.arq.br` (you register + connect DNS after the Vercel deploy is live)
+
+**Project image consolidation (Milestone 2, done)**
+The 4 duplicate `01_IMG_PROJETOS*` folders turned out to contain, per project:
+- **Mamede**: 4 finished 4K exterior renders (front facade + rear, day + night) — used. Also 4 `.HEIC` phone photos, which turned out to be mid-construction site documentation (scaffolding, workers) — excluded from the site per "stick to renders for now," kept as local raw material only.
+- **Eduardo**: 2 exterior renders + 6 interior scene renders (suite, banheiro, closet, sala, escritório) — all used. The "drive-download" `.zip` files in this project's folders are **not renders** — they're ~5.5GB of raw DJI drone survey photos/videos (29 JPGs + 19 MP4s), almost certainly site documentation footage, not curated content. Left untouched, not used on the site.
+- **Cabral**: 3 exterior/scene renders + 5 detail renders — all used.
+
+All 20 usable renders were resized (max 2400px) and converted to WebP, now living in `public/projects/<slug>/` and wired up via `content/projects.ts`. Total footprint: ~7.3MB across all three projects.
+
+---
+
+**Status: content unblocked.** Bios are the only remaining gap, and they don't block building real pages — everything else needed for Home, Sobre, Contato, and the portfolio is confirmed.

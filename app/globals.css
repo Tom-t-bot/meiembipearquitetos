@@ -19,6 +19,13 @@
   --color-terracota: var(--color-terracota);
   --color-azul-suave: var(--color-azul-suave);
   --font-sans: var(--font-sora);
+  --font-display: var(--font-archivo);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 125;
+  letter-spacing: 0.01em;
 }
 
 body {
