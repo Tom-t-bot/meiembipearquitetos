@@ -15,7 +15,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "mamede",
-    name: "Mamede",
+    name: "CASA RMA",
     category: "Residencial",
     location: null,
     year: null,
@@ -30,7 +30,7 @@ export const projects: Project[] = [
   },
   {
     slug: "eduardo",
-    name: "Eduardo",
+    name: "CASA MEM",
     category: "Residencial",
     location: null,
     year: null,
@@ -49,7 +49,7 @@ export const projects: Project[] = [
   },
   {
     slug: "cabral",
-    name: "Cabral",
+    name: "CASA LCK",
     category: "Residencial",
     location: null,
     year: null,

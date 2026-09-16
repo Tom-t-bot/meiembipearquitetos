@@ -13,7 +13,7 @@ export default function Home() {
       <section className="relative flex h-[85vh] min-h-[520px] items-end overflow-hidden">
         <Image
           src="/projects/mamede/mamede-01.webp"
-          alt="Projeto Mamede, Meiembipe Arquitetos"
+          alt="Projeto Casa RMA, Meiembipe Arquitetos"
           fill
           priority
           sizes="100vw"
@@ -21,7 +21,7 @@ export default function Home() {
         />
         <Image
           src="/projects/mamede/mamede-02.webp"
-          alt="Projeto Mamede, Meiembipe Arquitetos"
+          alt="Projeto Casa RMA, Meiembipe Arquitetos"
           fill
           priority
           sizes="100vw"
