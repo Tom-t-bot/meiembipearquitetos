@@ -45,11 +45,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col font-sans">
-        {/* Runs before paint so the theme is correct on first render —
-            no flash of the wrong background on load. */}
+        {/* Runs before paint so the theme is correct on first render — no
+            flash of the wrong background on load. Light is always the
+            default regardless of OS preference; dark only applies once the
+            visitor has explicitly toggled it via ThemeToggle. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');if(t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.classList.add('dark')}}catch(e){}})();`,
+            __html: `(function(){try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}})();`,
           }}
         />
         <script
