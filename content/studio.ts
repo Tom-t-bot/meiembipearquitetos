@@ -31,7 +31,7 @@ export const studio = {
     whatsapp: "https://wa.me/5548984134001",
     instagram: "https://www.instagram.com/meiembipearquitetos/",
   },
-  domain: "meiembipe.arq.br",
+  domain: "www.meiembipe.arq.br",
 } as const;
 
 // NOTE: CPFs were supplied for the record but deliberately not stored here —
