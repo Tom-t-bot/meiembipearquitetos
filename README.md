@@ -16,5 +16,3 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Brand assets
 
 Raw brand and project source files (`00_ARQUIVOS_MARCA/`, `01_IMG_PROJETOS*/`) are kept locally only and are not committed to this repo — several files exceed GitHub's size limits. Optimized copies actually used by the site live under `public/`.
-
-<!-- teste de deploy: João Henrique, 29/12/2026 16:18 (BRT) -->
