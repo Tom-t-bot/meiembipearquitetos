@@ -28,7 +28,7 @@ You are helping the studio's architects (João Henrique, Matheus) edit their own
 
 ### Stop and ask the owner (GitHub user `Tom-t-bot`)
 
-Stop and tell the architect to contact the owner if: the pull or merge has a conflict you aren't sure about, `lint` or `build` still fails after two honest attempts, the change needs a new package or a settings change, or the deploy doesn't show `success`. **Don't retry-push over and over.** Note that Vercel's free plan only deploys commits whose author is the account owner, so a "blocked" deploy for someone else's commit is expected until the owner fixes the setup. It is not something you can solve in the code.
+Stop and tell the architect to contact the owner if: the pull or merge has a conflict you aren't sure about, `lint` or `build` still fails after two honest attempts, the change needs a new package or a settings change, or the deploy doesn't show `success`. **Don't retry-push over and over.** A blocked or failed deploy is an account or settings problem (for example, the commit's author email isn't linked to the architect's GitHub account), not something you can solve in the code, so don't try to work around it.
 
 ## Where things live
 
